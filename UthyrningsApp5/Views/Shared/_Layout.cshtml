@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Friberg Biluthyrning</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/UthyrningsApp5.styles.css" asp-append-version="true" />
+
+</head>
+<body>
+    <header role="banner">
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom shadow-sm mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    Friberg Biluthyrning
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    @* Logga *@
+                    <img src="~/images/logo.png" alt="Friberg Biluthyrning Logotyp" class="navbar-logo" style="height:80px;" />
+                    @* Navigeringslänkar *@
+                    <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["action"].ToString() == "Index" ? "active" : "")"
+                               asp-area="" asp-controller="Home" asp-action="Index">Hem</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Cars" ? "active" : "")"
+                               asp-area="" asp-controller="Cars" asp-action="Index">Sök bilar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Admin" asp-action="Login">Admin</a>
+                        </li>
+                    </ul>
+
+                    @* Användarens länkar *@
+                    <ul class="navbar-nav ms-auto">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link">Välkommen, @User.Identity.Name!</span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Bookings" asp-action="MyBookings">Mina bokningar</a>
+                            </li>
+                            @if (User.HasClaim("IsAdmin", "true"))
+                            {
+                                <li class="nav-item">
+                                    <form asp-controller="Admin" asp-action="Logout" method="post"
+                                          class="d-inline-flex align-items-center">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-link nav-link p-0">Logga ut Admin</button>
+                                    </form>
+                                </li>
+                            }
+                            else if (User.Identity.IsAuthenticated)
+                            {
+                                <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post"
+                                      class="d-inline-flex align-items-center">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-link nav-link p-0">Logga ut</button>
+                                </form>
+                            </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">Logga in</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Register">Registrera</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer mt-auto py-3 text-muted">
+        <div class="container">
+            &copy; 2025 - Friberg Biluthyrning -
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js" defer></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

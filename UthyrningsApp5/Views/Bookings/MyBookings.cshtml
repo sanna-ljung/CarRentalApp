@@ -1,0 +1,39 @@
+﻿@model IEnumerable<UthyrningsApp5.Models.Booking>
+@{
+    ViewData["Title"] = "Mina bokningar";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Bil</th>
+            <th>Startdatum</th>
+            <th>Slutdatum</th>
+            <th>Åtgärd</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var booking in Model)
+        {
+            <tr>
+                <td>@booking.Car.Make @booking.Car.Model</td>
+                <td>@booking.StartDate.ToString("yyyy‑MM‑dd")</td>
+                <td>@booking.EndDate.ToString("yyyy‑MM‑dd")</td>
+                <td>
+                    <form asp-action="Delete" method="post" asp-route-id="@booking.Id"
+                          onsubmit="return confirm('Är du säker på att du vill ta bort bokningen?');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-danger">Avboka</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p>Du har inga bokningar.</p>
+}

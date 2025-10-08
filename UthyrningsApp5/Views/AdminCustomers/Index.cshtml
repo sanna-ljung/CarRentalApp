@@ -1,0 +1,46 @@
+﻿@model IEnumerable<UthyrningsApp5.Models.Customer>
+@{
+    ViewData["Title"] = "Customers";
+}
+<h1>Kunder</h1>
+<div class="row">
+    <div class="col-md-12">
+        <p>
+            <a asp-action="Create" class="btn btn-primary">Lägg till ny kund</a>
+        </p>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var customer in Model)
+                {
+                    <tr>
+                        <td>@customer.FirstName</td>
+                        <td>@customer.LastName</td>
+                        <td>@customer.Email</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@customer.Id" class="btn btn-secondary">Edit</a>
+                            <form asp-controller="AdminCustomers"
+                                  asp-action="Delete"
+                                  asp-route-id="@customer.Id"
+                                  method="post"
+                                  onsubmit="return confirm('Är du säker på att du vill ta bort kunden?');"
+                                  class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger">
+                                    Ta bort
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

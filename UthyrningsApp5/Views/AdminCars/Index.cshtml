@@ -1,0 +1,48 @@
+﻿@model IEnumerable<UthyrningsApp5.Models.Car>
+@{
+    ViewData["Title"] = "Cars";
+}
+<h1>Bilar</h1>
+<div class="row">
+    <div class="col-md-12">
+        <p>
+            <a asp-action="Create" class="btn btn-primary">Lägg till ny bil</a>
+        </p>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Make</th>
+                    <th>Model</th>
+                    <th>Color</th>
+                    <th>Available</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var car in Model)
+                {
+                    <tr>
+                        <td>@car.Make</td>
+                        <td>@car.Model</td>
+                        <td>@car.Color</td>
+                        <td>@(car.IsAvailable ? "Yes" : "No")</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@car.Id" class="btn btn-secondary">Edit</a>
+                            <form asp-controller="AdminCars"
+                                  asp-action="Delete"
+                                  asp-route-id="@car.Id"
+                                  method="post"
+                                  onsubmit="return confirm('Är du säker på att du vill ta bort bilen?');"
+                                  class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger">
+                                    Ta bort
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

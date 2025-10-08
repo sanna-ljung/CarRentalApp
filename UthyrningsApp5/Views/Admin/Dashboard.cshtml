@@ -1,0 +1,74 @@
+﻿@{
+    ViewData ["Title"] = "Admin Dashboard";
+}
+@* Använder bootstrap cards *@
+<h2>Admin Dashboard</h2>
+<p>Välkommen,</p>
+<p>Härifrån kan du hantera bokningar och bilar.</p>
+<p>Använd länkarna nedan för att navigera.</p>
+
+<div class="row gy-4">
+
+    @* hantera bilar *@
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Bilar</h5>
+                <ul class="list-unstyled">
+                    <li>
+                        <a asp-controller="AdminCars" asp-action="Index" class="btn btn-link">
+                            Lista alla bilar
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="AdminCars" asp-action="Create" class="btn btn-link">
+                            Lägg till ny bil
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    @* Hantera bokningar *@
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Bokningar</h5>
+                <ul class="list-unstyled">
+                    <li>
+                        <a asp-controller="AdminBookings" asp-action="Index" class="btn btn-link">
+                            Lista alla bokningar
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="AdminBookings" asp-action="Create" class="btn btn-link">
+                            Skapa ny bokning
+                        </a>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    @* Hantera kunder *@
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Kunder</h5>
+                <ul class="list-unstyled">
+                    <li>
+                        <a asp-controller="AdminCustomers" asp-action="Index" class="btn btn-link">
+                            Lista alla kunder
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="AdminCustomers" asp-action="Create" class="btn btn-link">
+                            Lägg till ny kund
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>

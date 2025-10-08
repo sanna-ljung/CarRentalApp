@@ -1,0 +1,14 @@
+﻿@model UthyrningsApp5.ViewModels.AdminLoginViewModel
+@{
+    ViewData["Title"] = "Admin Login";
+}
+<h2>Admin-inloggning</h2>
+<form asp-action="Login" method="post">
+    <div class="mb-3">
+    <input asp-for="Email" class="form-control" placeholder="E-post" />
+    </div>
+    <div class="mb-4">
+    <input asp-for="Password" type="password" class="form-control" placeholder="Lösenord" />
+    </div>
+    <button type="submit" class="btn btn-danger mt-3">Logga in som admin</button>
+</form>

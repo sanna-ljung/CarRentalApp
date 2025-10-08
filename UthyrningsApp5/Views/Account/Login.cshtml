@@ -1,0 +1,25 @@
+﻿@model UthyrningsApp5.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Logga in";
+}
+<h2>Logga in</h2>
+<form asp-action="Login" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+    <div class="mb-3">
+    <input asp-for="Email" class="form-control" placeholder="E-post" />
+    </div>
+    <div class="mb-3">
+    <input asp-for="Password" type="password" class="form-control" placeholder="Lösenord" />
+    @* dold *@
+    <input type="hidden" asp-for="ReturnUrl" />
+    <button type="submit" class="btn btn-primary mt-3">Logga in</button>
+    </div>
+</form>
+<p>Ny kund? <a asp-action="Register">Registrera dig här</a></p>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,42 @@
+﻿@model UthyrningsApp5.ViewModels.BookingCreateViewModel
+@{
+    ViewData["Title"] = "Boka bil";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="mb-4">
+    @if (Model.ImageUrls != null && Model.ImageUrls.Any())
+    {
+        <img src="@Model.ImageUrls[0]"
+             alt="Bild på bilen"
+             class="img-fluid rounded shadow-sm"
+             style="max-height:400px;" />
+    }
+</div>
+
+<form asp-action="Create" method="post" onsubmit="return confirm('Bokning genomförd!');">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="CarId" />
+
+    <div class="mb-3">
+        <label asp-for="StartDate" class="form-label"></label>
+        <input asp-for="StartDate" class="form-control" type="date" />
+        <span asp-validation-for="StartDate" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="EndDate" class="form-label"></label>
+        <input asp-for="EndDate" class="form-control" type="date" />
+        <span asp-validation-for="EndDate" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Boka</button>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

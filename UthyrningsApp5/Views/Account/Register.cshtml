@@ -1,0 +1,27 @@
+﻿@model UthyrningsApp5.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Registrera";
+}
+<h2>Registrera ny kund</h2>
+<form asp-action="Register" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+    <div class="mb-3">
+    <input asp-for="FirstName" class="form-control" placeholder="Förnamn" />
+    </div>
+    <div class="mb-3">
+    <input asp-for="LastName" class="form-control" placeholder="Efternamn" />
+    </div>
+    <div class="mb-3">
+    <input asp-for="Email" class="form-control" placeholder="E-post" />
+    </div>
+    <div class="mb-3">
+    <input asp-for="Password" type="password" class="form-control" placeholder="Lösenord" />
+    <button type="submit" class="btn btn-success mt-2">Registrera</button></div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

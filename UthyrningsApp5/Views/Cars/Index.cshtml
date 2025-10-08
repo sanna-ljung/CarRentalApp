@@ -1,0 +1,46 @@
+﻿@model IEnumerable<UthyrningsApp5.Models.Car>
+@{
+    ViewData["Title"] = "Tillgängliga bilar";
+    var currentFilter = ViewData["CurrentFilter"] as string;
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-controller="Cars" asp-action="Index" method="get" class="d-flex mb-4">
+    <input type="search"
+           name="search"
+           value="@currentFilter"
+           class="form-control me-2"
+           placeholder="Sök på märke eller modell..." />
+    <button type="submit" class="btn btn-outline-primary">Sök</button>
+</form>
+
+<table class="table table-striped" mt-4>
+    <thead>
+        <tr>
+            <th>Märke</th>
+            <th>Modell</th>
+            <th>Pris/dag</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var car in Model)
+        {
+            <tr>
+                <td>@car.Make</td>
+                <td>@car.Model</td>
+                <td>@car.PricePerDay.ToString("C")</td>
+                <td>
+                    <a asp-controller="Bookings"
+                       asp-action="Create"
+                       asp-route-carId="@car.Id"
+                       class="btn btn-sm btn-success">
+                        Boka
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

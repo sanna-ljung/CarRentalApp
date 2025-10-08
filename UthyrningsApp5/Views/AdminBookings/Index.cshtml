@@ -1,0 +1,43 @@
+﻿@model IEnumerable<UthyrningsApp5.Models.Booking>
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+    <h1>Bokningar</h1>
+    <div class="row">
+        <div class="col-md-12">
+            <p>
+                <a asp-action="Create" class="btn btn-primary">Skapa ny bokning</a>
+            </p>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Car</th>
+                        <th>Customer</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr>
+                            <td>@booking.StartDate.ToString("yyyy-MM-dd")</td>
+                            <td>@booking.EndDate.ToString("yyyy-MM-dd")</td>
+                            <td>@booking.Car.Make @booking.Car.Model</td>
+                            <td>@booking.Customer.FirstName @booking.Customer.LastName</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@booking.Id" class="btn btn-secondary">Edit</a>
+                                <form asp-action="Delete" asp-route-id="@booking.Id" method="post"
+                                      onsubmit="return confirm('Är du säker att vill ta bort bokningen?');" style="display: inline;">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+    </div>
+</div>
